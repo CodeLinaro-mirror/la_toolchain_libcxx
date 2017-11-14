@@ -7,19 +7,22 @@
 //
 //===----------------------------------------------------------------------===//
 
-// UNSUPPORTED: c++98, c++03, c++11, c++14
-// <optional>
+// test that cmath builds with -fdelayed-template-parsing
 
-// struct nullopt_t{see below};
+// REQUIRES: fdelayed-template-parsing
 
-#include <optional>
+// RUN: %build -fdelayed-template-parsing
+// RUN: %run
 
-using std::optional;
-using std::nullopt_t;
+#include <cmath>
+#include <cassert>
 
-int main()
-{
-    // I roughly interpret LWG2736 as "it shall not be possible to copy-list-initialize nullopt_t with an
-    // empty braced-init-list."
-    nullopt_t foo = {};
+#include "test_macros.h"
+
+int main() {
+  assert(std::isfinite(1.0));
+  assert(!std::isinf(1.0));
+  assert(!std::isnan(1.0));
 }
+
+using namespace std;
