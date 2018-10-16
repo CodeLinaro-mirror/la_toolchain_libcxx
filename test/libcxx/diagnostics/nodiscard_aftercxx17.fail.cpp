@@ -8,18 +8,16 @@
 //
 //===----------------------------------------------------------------------===//
 
-// <new>
-
-// void* operator new(std::size_t, std::align_val_t, std::nothrow_t &);
+// Test that _LIBCPP_NODISCARD_AFTER_CXX17 works
+//	#define _LIBCPP_NODISCARD_AFTER_CXX17 [[nodiscard]]
 
 // UNSUPPORTED: c++98, c++03, c++11, c++14, c++17
-// UNSUPPORTED: clang-3.3, clang-3.4, clang-3.5, clang-3.6, clang-3.7, clang-3.8
 
-#include <new>
+#include <__config>
 
-#include "test_macros.h"
+_LIBCPP_NODISCARD_AFTER_CXX17 int foo() { return 6; }
 
 int main ()
 {
-    ::operator new(4, std::align_val_t{4}, std::nothrow);  // expected-error {{ignoring return value of function declared with 'nodiscard' attribute}}
+	foo();	// expected-error {{ignoring return value of function declared with 'nodiscard' attribute}}
 }

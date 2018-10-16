@@ -8,17 +8,19 @@
 //
 //===----------------------------------------------------------------------===//
 
-// Test that _LIBCPP_NODISCARD_AFTER_CXX17 works
-//	#define _LIBCPP_NODISCARD_AFTER_CXX17 [[nodiscard]]
+// <new>
+
+// void* operator new[](std::size_t);
 
 // UNSUPPORTED: c++98, c++03, c++11, c++14, c++17
 // UNSUPPORTED: clang-3.3, clang-3.4, clang-3.5, clang-3.6, clang-3.7, clang-3.8
 
-#include <__config>
+// REQUIRES: -faligned-allocation
+// RUN: %compile %verify -faligned-allocation
 
-_LIBCPP_NODISCARD_AFTER_CXX17 int foo() { return 6; }
+#include <new>
 
 int main ()
 {
-	foo();	// expected-error {{ignoring return value of function declared with 'nodiscard' attribute}}
+    ::operator new[](4);  // expected-warning {{ignoring return value of function declared with 'nodiscard' attribute}}
 }
